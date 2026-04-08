@@ -1,8 +1,11 @@
 """
 Baseline inference script for the Email Triage OpenEnv Environment.
 
-Runs an LLM agent (via OpenAI API) against all 3 tasks and reports scores.
+Runs an LLM agent (via OpenAI API) against all 4 tasks and reports scores.
 Falls back to a rule-based agent if no API key is available.
+
+The environment supports multiple trajectories (long sequences of actions) and
+multiple routes (different strategies like priority-first vs linear processing).
 
 Usage:
     # With OpenAI API:
@@ -23,7 +26,12 @@ BASE_URL = os.getenv("ENV_BASE_URL", "http://localhost:8000")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-TASKS = ["email_categorization", "priority_triage", "full_inbox_management"]
+TASKS = [
+    "email_categorization",
+    "priority_triage",
+    "full_inbox_management",
+    "strategic_inbox_cleanup"
+]
 SEED = 42
 
 

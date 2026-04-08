@@ -313,5 +313,20 @@ def generate_inbox(task_id: str, seed: int = 42) -> List[Email]:
             for i, cat in enumerate(categories)
         ]
 
+    elif task_id == "strategic_inbox_cleanup":
+        # Ultra Hard: 50 emails, complex mix
+        categories = []
+        for _ in range(7): categories.append(EmailCategory.URGENT_BUSINESS)
+        for _ in range(8): categories.append(EmailCategory.CUSTOMER_COMPLAINT)
+        for _ in range(10): categories.append(EmailCategory.MEETING_REQUEST)
+        for _ in range(5): categories.append(EmailCategory.NEWSLETTER)
+        for _ in range(10): categories.append(EmailCategory.INTERNAL_UPDATE)
+        for _ in range(10): categories.append(EmailCategory.SPAM)
+        rng.shuffle(categories)
+        return [
+            _generate_email(f"email_{i+1}", cat, rng)
+            for i, cat in enumerate(categories)
+        ]
+
     else:
         raise ValueError(f"Unknown task_id: {task_id}")

@@ -47,6 +47,25 @@ This environment fills a gap in OpenEnv: no existing environment models **text-b
 - **Grading**: 25% category + 25% priority + 20% reply + 15% forward + 15% flag
 - **Max Steps**: 80
 
+### Task 4: `strategic_inbox_cleanup` (Pro)
+- **Emails**: 50
+- **Objective**: Long-running strategic management — handle a massive inbox with consistent decision-making
+- **Grading**: Balanced 20% across all 5 action categories
+- **Max Steps**: 200
+
+---
+
+## 🛤 Complex Trajectories & Strategic Routing
+
+This environment is designed to test an agent's ability to handle **long-running tasks** with **multiple trajectories**. 
+
+- **Multiple Routes**: Agents are not forced into a single path. They can choose to:
+    - **Priority-First**: Triage urgent emails immediately, then handle the rest.
+    - **Batch-Processing**: Categorize all emails first, then reply to all, then archive all.
+    - **Linear**: Process the inbox item-by-item from top to bottom.
+- **Trajectory Length**: With up to 200 steps and 50 emails, agents must maintain state and consistency over long sequences of actions.
+- **Interdependent Actions**: Most emails require multiple actions (e.g., `categorize` -> `reply` -> `flag` -> `archive`), creating deep decision trees.
+
 ---
 
 ## 📡 Action Space

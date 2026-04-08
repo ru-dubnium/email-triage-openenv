@@ -62,6 +62,25 @@ TASKS = {
             "flag": 0.15,
         },
     },
+    "strategic_inbox_cleanup": {
+        "name": "Strategic Inbox Cleanup",
+        "difficulty": "pro",
+        "description": (
+            "A high-volume, long-running task requiring strategic management of 50 emails. "
+            "You must categorize, prioritize, reply, forward, and flag all relevant items. "
+            "Archive newsletters and spam. Efficiency and accuracy are critical. "
+            "This task tests long-term planning and decision consistency across multiple trajectories."
+        ),
+        "num_emails": 50,
+        "max_steps": 200,
+        "grader_weights": {
+            "category": 0.20,
+            "priority": 0.20,
+            "reply": 0.20,
+            "forward": 0.20,
+            "flag": 0.20,
+        },
+    },
 }
 
 
