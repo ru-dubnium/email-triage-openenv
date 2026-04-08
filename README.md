@@ -144,16 +144,20 @@ docker build -f server/Dockerfile -t email-triage-env .
 docker run -p 8000:8000 email-triage-env
 ```
 
-### Baseline Inference
-
+### Inference
+ 
 ```bash
-# Rule-based baseline (no API key needed)
-cd email_triage_env
-python baseline.py
+# Set required environment variables
+export API_BASE_URL="http://localhost:8000"
+export MODEL_NAME="gpt-4o-mini"
+export HF_TOKEN="your_huggingface_token"
+export OPENAI_API_KEY="sk-..."
 
-# With LLM baseline
-OPENAI_API_KEY=sk-... python baseline.py
+# Run inference
+python inference.py
 ```
+
+The inference script uses structured logging (`START`, `STEP`, `END`) and supports custom LLM backends via environment variables.
 
 ---
 
@@ -193,7 +197,7 @@ email_triage_env/
 ├── models.py                   # Pydantic Action/Observation/State
 ├── email_data.py               # Deterministic email generator
 ├── tasks.py                    # Task definitions & graders
-├── baseline.py                 # Baseline inference script
+├── inference.py                # Main inference script (replaces baseline.py)
 ├── openenv.yaml                # OpenEnv manifest
 ├── pyproject.toml              # Package config
 ├── README.md                   # This file
